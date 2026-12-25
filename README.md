@@ -1,0 +1,32 @@
+# Shpiel Street
+
+A website of Jewish games, laid out as a street where every shop is a game. "Shpiel Street" is a working name.
+
+- **Top Shelf**: a daily rare-answer game. Six questions; the less obvious the answer, the higher the score.
+- **Arba Minim**: a daily word-sorting puzzle. 14 puzzles so far, then they repeat.
+- **Bracha Rush**: a timed quiz on brachos before and after eating.
+- **Kiddush Quiz**: a personality quiz. Not educational.
+
+No build step and no dependencies. Open `index.html`, or upload the folder to any static host.
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Site name and sponsor | `js/config.js` |
+| The list of games and their filters | `js/street.js` |
+| Arba Minim puzzles | `js/arba-data.js` |
+| Shabbos and Yom Tov closing | `js/shabbos.js` |
+| Top Shelf questions and rarity | `js/shelf-data.js` |
+| Foods, brachos and explanations | `js/bracha-data.js` |
+| Quiz questions and results | `js/kiddush-data.js` |
+| Colours and layout | `css/site.css` |
+| Buildings and characters | `js/art.js` |
+
+To add a game: write a function like the ones in `js/bracha-rush.js`, add it to `js/router.js` and `index.html`, and add an entry in `js/street.js` with a building in `js/art.js`.
+
+## Shabbos and Yom Tov
+
+The site closes itself. It does not ask for a location: it uses the visitor's time zone, so it closes a little early and opens a little late to cover every city in that zone. To see the site while it is closed, open it with `#preview` at the end of the address.
+
+Run the data checks with `node --test test/*.test.js`.
