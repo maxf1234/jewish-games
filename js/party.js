@@ -17,7 +17,9 @@ function partyStream(who,{message,open,trouble,over}){
   const start=()=>{es=new EventSource('party/listen?'+new URLSearchParams(who));es.onopen=()=>open?.();es.onmessage=e=>message(JSON.parse(e.data));
     es.onerror=()=>{if(done)return;trouble?.();if(es.readyState===2){clearTimeout(wait);wait=setTimeout(check,1200)}}};
   const check=async()=>{const r=await fetch('party/here',{method:'POST',body:JSON.stringify(who)}).catch(()=>null);if(done)return;if(r&&(r.status===403||r.status===404)){done=true;over()}else start()};
-  start();return{close(){done=true;clearTimeout(wait);es.close()}};
+  /* free hosts put a site to sleep when nothing arrives for a while, which would end the party */
+  const awake=setInterval(()=>fetch('party/ping').catch(()=>{}),4*60e3);
+  start();return{close(){done=true;clearTimeout(wait);clearInterval(awake);es.close()}};
 }
 const partyServer=()=>location.protocol.startsWith('http')?fetch('party/ping').then(r=>r.json()).then(j=>j.party===true).catch(()=>false):Promise.resolve(false);
 const optionTiles=(c,cls=()=>'',tag='div')=>c.options.map((o,i)=>`<${tag} class="opt o${i} ${cls(i)}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></${tag}>`).join('');

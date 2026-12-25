@@ -15,6 +15,7 @@ No build step and nothing to install.
 ## Putting it online
 
 - **With phones joining Party Night:** run `node server.js` (or `npm start`) on any host that runs Node 20 or newer. It serves the whole site and connects the phones. It uses the `PORT` the host gives it. Run one copy only, since parties live in its memory; a restart ends any party in progress.
+- **On Render:** `render.yaml` holds the settings. Open https://render.com/deploy?repo=https://github.com/maxf1234/jewish-games and approve. The free plan sleeps after 15 quiet minutes and takes about a minute to wake; change `plan` to `starter` to stop that.
 - **Without it:** open `index.html` or upload the folder to any static host. Everything works except joining by phone, and Party Night offers teams around one screen instead.
 
 
