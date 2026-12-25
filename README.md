@@ -7,9 +7,16 @@ A website of Jewish games, laid out as a street where every shop is a game. "Shp
 - **Bracha Rush**: a timed quiz on brachos before and after eating.
 - **Parsha Express**: a quiz on the weekly parsha, any sefer, or who said what.
 - **Run the Town**: run a frum town for 24 weeks, one decision at a time.
+- **Party Night**: group trivia, on phones or in teams around one screen.
 - **Kiddush Quiz**: a personality quiz. Not educational.
 
-No build step and no dependencies. Open `index.html`, or upload the folder to any static host.
+No build step and nothing to install.
+
+## Putting it online
+
+- **With phones joining Party Night:** run `node server.js` (or `npm start`) on any host that runs Node 20 or newer. It serves the whole site and connects the phones. It uses the `PORT` the host gives it. Run one copy only, since parties live in its memory; a restart ends any party in progress.
+- **Without it:** open `index.html` or upload the folder to any static host. Everything works except joining by phone, and Party Night offers teams around one screen instead.
+
 
 ## Where things are
 
@@ -20,6 +27,7 @@ No build step and no dependencies. Open `index.html`, or upload the folder to an
 | Arba Minim puzzles | `js/arba-data.js` |
 | Run the Town events, buildings and balance | `js/town-data.js` |
 | Parsha questions, quotes and the weekly calendar | `js/parsha-data.js` |
+| Party Night trivia and votes | `js/party-data.js` |
 | Shabbos and Yom Tov closing | `js/shabbos.js` |
 | Top Shelf questions and rarity | `js/shelf-data.js` |
 | Foods, brachos and explanations | `js/bracha-data.js` |
@@ -33,4 +41,6 @@ To add a game: write a function like the ones in `js/bracha-rush.js`, add it to 
 
 The site closes itself. It does not ask for a location: it uses the visitor's time zone, so it closes a little early and opens a little late to cover every city in that zone. To see the site while it is closed, open it with `#preview` at the end of the address.
 
-Run the data checks with `node --test test/*.test.js`.
+Run the data checks with `npm test`.
+
+`js/qrcode.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT licence.
