@@ -1,0 +1,35 @@
+/* The town map. Each building is drawn standing on 0,0 and about 100 wide. */
+const Q='stroke="#2b1230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const box=(w,h,c)=>`<path d="M${-w/2} 0V${-h}h${w}V0z" fill="${c}" ${Q}/>`;
+const door=(x,c='#2b1230')=>`<path d="M${x-9} 0v-28h18V0z" fill="${c}" ${Q}/>`;
+const pane=(x,y,c='#ffe48a')=>`<path d="M${x-8} ${y}h16v-18h-16z" fill="${c}" ${Q} stroke-width="3"/>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-18" ${Q} stroke-width="7"/><circle cx="0" cy="-34" r="20" fill="#3f9a4a" ${Q}/></g>`;
+const TOWN_ART={
+ shul:`${box(92,54,'#fff4e3')}<path d="M-32-54q0-46 32-46t32 46z" fill="#17a398" ${Q}/><path d="M0-100v-12" ${Q}/><circle cx="0" cy="-116" r="5" fill="#ffd23f" ${Q} stroke-width="3"/><path d="M-13 0v-26a13 13 0 0 1 26 0V0z" fill="#7a3fa0" ${Q}/>${pane(-31,-18,'#bdefff')}${pane(31,-18,'#bdefff')}`,
+ bakery:`${box(84,52,'#ffd23f')}<path d="M-50-50l12-24h76l12 24z" fill="#e8412f" ${Q}/><path d="M-22-74q-2-22 12-22 10-12 20 0 14 0 12 22z" fill="#c9772f" ${Q}/><path d="M-6-92q6 8 4 18M10-92q4 8 0 18" fill="none" ${Q} stroke-width="3"/>${door(-24,'#e8412f')}<path d="M-4-12h38v-22H-4z" fill="#fff4d6" ${Q}/>`,
+ pizza:`${box(84,58,'#e8412f')}<path d="M-46-58h92v12h-92z" fill="#fff" ${Q}/><path d="M-26-94h52l-26 40z" fill="#ffd23f" ${Q}/><path d="M-30-96q30-14 60 0" fill="none" ${Q} stroke-width="9"/><circle cx="-8" cy="-84" r="4" fill="#e8412f"/><circle cx="9" cy="-82" r="4" fill="#e8412f"/><circle cx="0" cy="-70" r="4" fill="#e8412f"/>${door(24,'#fff')}<path d="M-34-10H6v-24h-40z" fill="#ffe48a" ${Q}/>`,
+ seforim:`${box(76,74,'#2f5fd0')}<path d="M-44-74h88" ${Q} stroke-width="9"/><path d="M-30-10H8v-42h-38z" fill="#7b4327" ${Q}/>${[0,1,2,3,4].map(i=>`<path d="M${-27+i*7}-13v-${28+i%2*6}h6v${28+i%2*6}z" fill="${['#ffd23f','#e8412f','#fff','#17a398','#ffb3c7'][i]}" stroke="#2b1230" stroke-width="2"/>`).join('')}${door(24,'#17a398')}`,
+ park:`<path d="M-48 0q48-14 96 0z" fill="#ffe0a3" ${Q}/><path d="M-44 0l10-56h34L10 0" fill="none" ${Q}/><path d="M-26-54v36h16v-36" fill="none" ${Q} stroke-width="3"/><path d="M-30-18h24" stroke="#e8412f" stroke-width="7" stroke-linecap="round"/><path d="M22 0v-46h14V0" fill="#ffd23f" ${Q}/><path d="M36-44q10 34 18 42" fill="none" stroke="#2b1230" stroke-width="13"/><path d="M36-44q10 34 18 42" fill="none" stroke="#2f5fd0" stroke-width="6"/>`,
+ lot:`<path d="M-50 0l8-40h84l8 40z" fill="#6b5272" ${Q}/><path d="M-18-2l4-36M14-2l-2-36" stroke="#fff" stroke-width="3"/>${car(-31,-12,'#ffd23f',.62)}${car(30,-12,'#17a398',.62)}<path d="M-40-40v-34" ${Q}/><path d="M-54-98h28v28h-28z" fill="#2f5fd0" ${Q}/><path d="M-44-76v-16h6a5 5 0 0 1 0 10h-6" fill="none" stroke="#fff" stroke-width="4"/>`,
+ hatzalah:`${box(88,52,'#fff')}<path d="M-48-52h96v-16h-96z" fill="#e8412f" ${Q}/><path d="M-32 0v-36h48V0z" fill="#d9c6d6" ${Q}/>${car(-8,-7,'#fff',.72)}<path d="M-20-20h10" stroke="#e8412f" stroke-width="5"/>${pane(32,-14,'#bdefff')}<path d="M0-68v-10" ${Q}/><circle cx="0" cy="-82" r="7" fill="#2f5fd0" ${Q}/>`,
+ mikvah:`${box(84,48,'#bdefff')}<path d="M-48-46q48-46 96 0z" fill="#2f5fd0" ${Q}/>${door(0,'#fff')}<path d="M-34-14q6-7 12 0M22-14q6-7 12 0M-34-26q6-7 12 0M22-26q6-7 12 0" fill="none" stroke="#2f5fd0" stroke-width="4" stroke-linecap="round"/>`,
+ hall:`${box(104,58,'#e0b0f5')}<path d="M-58-56L0-94l58 38z" fill="#7a3fa0" ${Q}/>${[-38,-16,16,38].map(x=>`<path d="M${x-4} 0v-54h8V0z" fill="#fff" ${Q} stroke-width="3"/>`).join('')}<path d="M-9 0v-34H9V0z" fill="#ffd23f" ${Q}/><circle cx="0" cy="-70" r="7" fill="#ffd23f" ${Q} stroke-width="3"/>`,
+ yeshiva:`${box(108,78,'#e08a52')}<path d="M-60-78h120" ${Q} stroke-width="9"/><path d="M-20-78l20-20 20 20z" fill="#fff4e3" ${Q}/>${[-38,-14,14,38].map(x=>pane(x,-48)).join('')}${[-38,38].map(x=>pane(x,-16)).join('')}<path d="M-12 0v-32h24V0z" fill="#2f5fd0" ${Q}/>`
+};
+function car(x,y,c,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 0v-12l10-2 6-12h18l8 12 10 2V0z" fill="${c}" ${Q}/><circle cx="-14" cy="1" r="6" fill="#fff" ${Q}/><circle cx="14" cy="1" r="6" fill="#fff" ${Q}/></g>`}
+const house=(x,y,i)=>`<g transform="translate(${x} ${y}) scale(1.2)">${box(46,30,['#fff4e3','#ffd9c7','#bdefff','#ffe48a'][i%4])}<path d="M-30-28L0-54l30 26z" fill="${['#e8412f','#2f5fd0','#7a3fa0','#17a398','#ff8b2b'][i%5]}" ${Q}/><path d="M-6 0v-16H6V0z" fill="#2b1230"/></g>`;
+const SPOTS={yeshiva:[95,250],bakery:[230,250],shul:[375,250],seforim:[510,250],mikvah:[620,250],hatzalah:[735,250],lot:[90,460],pizza:[215,460],hall:[355,460],park:[500,460],eruv:null};
+function townMap(t,fresh){
+  const homes=[...Array(9)].map((_,i)=>[60+i*86,142+(i%2)*8]).concat([...Array(9)].map((_,i)=>[60+i*86,596+(i%2)*8]),[[656,460],[720,462],[782,460]]);
+  const order=[1,11,6,14,7,17,2,9,18,5,15,19,8,12,0,20,3,16,10,13],n=Math.min(20,Math.floor(t.f/14)),cars=Math.round((100-t.k)/6.5),C=['#e8412f','#ffd23f','#2f5fd0','#fff','#17a398','#ff8b2b'];
+  let s=`<path d="M0 0h820v700H0z" fill="#a8dc8f"/><path d="M0 0h820v52Q640 20 470 48T160 40T0 60z" fill="#ffc2d1"/>
+   <path d="M0 262h820v58H0zM0 474h820v58H0z" fill="#6b5272" ${Q}/><path d="M12 291h800M12 503h800" stroke="#fff" stroke-width="4" stroke-dasharray="22 18"/><path d="M568 322h48v150h-48z" fill="#6b5272"/><path d="M568 320v154M616 320v154" ${Q}/>`;
+  s+=[[20,380],[300,372],[690,384],[770,372],[460,366]].map(([x,y])=>tree(x,y)).join('');
+  s+=order.slice(0,n).map(i=>house(...homes[i],i)).join('');
+  for(const [b,p] of Object.entries(SPOTS)){if(!p)continue;const on=b==='shul'||t.built.includes(b);
+    s+=`<g transform="translate(${p[0]} ${p[1]}) scale(1.22)">${on?`<g class="${b===fresh?'pop':''}">${TOWN_ART[b]}</g>`:`<path d="M-42 0l7-22h70l7 22z" fill="#8cc574" stroke="#2b1230" stroke-width="3" stroke-dasharray="7 6"/>`}</g>`}
+  if(t.built.includes('eruv'))s+=`<g ${Q}><path d="M22 70v600M798 70v600M410 66v18" stroke-width="6"/><path d="M22 74q190 22 388-4 200 28 388 4M22 78v0" fill="none" stroke-width="2.5"/></g>`;
+  for(let i=0;i<cars;i++){const r=i%2,k=i>>1;s+=car(52+((k*3+r*2)%8)*102,(r?530:318)-(k%2)*24,C[(i*5)%6],.95)}
+  return svg('0 0 820 700',s,'map',`Map of your town: ${t.f} families, ${t.built.length+1} public buildings and ${cars} cars on the road`);
+}
+SHOPS.town=svg('0 0 360 500',`<path d="M26 500V206h308v294z" fill="#ff8b2b" ${O}/><path d="M290 206h44v294h-44z" fill="#dd6f14"/><path d="M26 500V206h308v294z" fill="none" ${O}/><path d="M126 206V84h108v122z" fill="#ffe0b0" ${O}/><path d="M116 86L180 28l64 58z" fill="#7a3fa0" ${O}/><path d="M180 28V6h32v14h-32" fill="#e8412f" ${O} stroke-width="4"/><circle cx="180" cy="142" r="34" fill="#fff" ${O}/><path d="M180 120v22l15 9" fill="none" ${O}/><path d="M12 208h336" ${O} stroke-width="14"/>${sign(230,'Run the Town','#7a3fa0','#fff')}${[60,120,240,300].map(x=>`<path d="M${x-13} 490V320h26v170z" fill="#fff4e3" ${O}/><path d="M${x-19} 320h38" ${O} stroke-width="9"/>`).join('')}<path d="M152 500V372a28 28 0 0 1 56 0v128z" fill="#17a398" ${O}/><path d="M36 486h288v14H36z" fill="#fff4e3" ${O}/>`);

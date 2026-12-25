@@ -1,5 +1,5 @@
 /* All artwork is hand-written SVG. Outline colour is --ink, set in site.css. */
-const svg=(box,body,cls='',label='')=>`<svg viewBox="${box}" class="art ${cls}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${body}</svg>`;
+const svg=(box,body,cls='',label='')=>`<svg viewBox="${box}" ${/map/.test(cls)?'preserveAspectRatio="xMidYMid slice"':''} class="art ${cls}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${body}</svg>`;
 
 /* A little person. hat: 'fedora' | 'kippah' | 'none' (hair) */
 function person({x=0,y=0,s=1,coat='#2f5fd0',hat='kippah',hair='#6b3b22',beard=false,skirt=false,skin='#f6c59b',arm='down'}={}){
