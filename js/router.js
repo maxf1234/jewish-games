@@ -20,6 +20,7 @@ function route(){
   document.title=c||!g?SITE.name:`${g.name} | ${SITE.name}`;
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   c?shut(c):/^join(-[a-z]{4})?$/i.test(id)?partyJoin(id.slice(5).toUpperCase()):g?SCREENS[id]():street();scrollTo(0,0);
+  const nav=document.getElementById('nav'),on=nav.querySelector('[aria-current]');if(on)nav.scrollLeft=on.offsetLeft-nav.offsetLeft-(nav.clientWidth-on.offsetWidth)/2;
 }
 addEventListener('hashchange',route);route();
 const recheck=()=>{if(!preview&&!!closedNow()!==wasClosed)route()};
