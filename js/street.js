@@ -6,6 +6,8 @@ const GAMES=[
   status(){const n=liveStreak(store.get('arba.streak',{last:0,count:0}));return n?`${n} day streak`:'New every day'}},
  {id:'bracha-rush',art:'bakery',name:'Bracha Rush',type:'Learn',ages:['Kids','Teens','Adults'],topics:['Torah','Food'],color:'yellow',text:'Ten foods, one clock. Pick the right bracha before it runs out, or switch to the after-brachos for a harder round.',cta:'Start a round',
   status(){const b=store.get('bracha.best',{});return b.rishona!=null?`Best: ${b.rishona} of 10`:'Two levels'}},
+ {id:'parsha-express',art:'station',name:'Parsha Express',type:'Learn',ages:['Kids','Teens','Adults'],topics:['Torah'],color:'rose',text:'Ride through the Chumash. Play this week’s parsha, pick a sefer, or work out who said it.',cta:'All aboard',
+  status(){const w=store.get('parsha.week',{}),n=thisParsha();return w.key===n.key?`${n.name}: ${w.right} of ${w.of}`:`This week: ${n.name}`}},
  {id:'kiddush-food',art:'shul',name:'Kiddush Quiz',type:'Personality',ages:['Teens','Adults'],topics:['Food','Culture'],color:'purple',text:'Are you a cholent or a seltzer? Seven questions about how you behave in shul, and one honest answer.',cta:'Find out',
   status(){const f=FOODS[store.get('kiddush.food','')];return f?`You are ${f.name.toLowerCase()}`:'Not at all educational'}},
  {id:'run-the-town',art:'town',name:'Run the Town',type:'City',ages:['Teens','Adults'],topics:['Culture'],color:'orange',text:'You are in charge of a growing frum town until Pesach. Parking, simchas, fundraising, and everyone has your number.',cta:'Take the job',

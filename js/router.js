@@ -1,4 +1,4 @@
-const SCREENS={'top-shelf':topShelf,'arba-minim':arbaMinim,'bracha-rush':brachaRush,'kiddush-food':kiddushQuiz,'run-the-town':runTown};
+const SCREENS={'top-shelf':topShelf,'arba-minim':arbaMinim,'bracha-rush':brachaRush,'kiddush-food':kiddushQuiz,'run-the-town':runTown,'parsha-express':parshaExpress};
 document.getElementById('logo').textContent=document.getElementById('site').textContent=SITE.name;
 document.getElementById('tag').textContent=SITE.tagline;
 document.getElementById('nav').innerHTML=GAMES.filter(g=>g.id).map(g=>`<a href="#${g.id}">${g.name}</a>`).join('');

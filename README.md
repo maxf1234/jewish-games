@@ -5,6 +5,7 @@ A website of Jewish games, laid out as a street where every shop is a game. "Shp
 - **Top Shelf**: a daily rare-answer game. Six questions; the less obvious the answer, the higher the score.
 - **Arba Minim**: a daily word-sorting puzzle. 14 puzzles so far, then they repeat.
 - **Bracha Rush**: a timed quiz on brachos before and after eating.
+- **Parsha Express**: a quiz on the weekly parsha, any sefer, or who said what.
 - **Run the Town**: run a frum town for 24 weeks, one decision at a time.
 - **Kiddush Quiz**: a personality quiz. Not educational.
 
@@ -18,6 +19,7 @@ No build step and no dependencies. Open `index.html`, or upload the folder to an
 | The list of games and their filters | `js/street.js` |
 | Arba Minim puzzles | `js/arba-data.js` |
 | Run the Town events, buildings and balance | `js/town-data.js` |
+| Parsha questions, quotes and the weekly calendar | `js/parsha-data.js` |
 | Shabbos and Yom Tov closing | `js/shabbos.js` |
 | Top Shelf questions and rarity | `js/shelf-data.js` |
 | Foods, brachos and explanations | `js/bracha-data.js` |
