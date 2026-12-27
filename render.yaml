@@ -1,0 +1,9 @@
+# Setup for hosting on Render (render.com). One copy only: open parties live in its memory.
+services:
+  - type: web
+    name: shpiel-street
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /party/ping

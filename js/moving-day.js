@@ -87,7 +87,7 @@ function movingDay(){
     const lab=(q,i)=>{const v=ta[q.id];return q.id==='shuls'?v.map(x=>['Chassidishe','Yeshivish','Chabad','Modern Orthodox','Sephardi','Traditional'][x]).join(', '):q.id==='budget'?MONEY[t.c][v-1]:q.o[tq[i]]?.[1]};
     const go=(r,why)=>r?`<li><button data-t="${r.t.id}">${quiltArt(quilt(townAnswers(r.t)))}<span><b>${esc(r.t.n)}</b><small>${why||esc(r.t.w)}</small></span></button></li>`:'';
     $('.post').innerHTML=townSign(t.n,t.w);$('.moving').classList.add('there');
-    panel(`${mine?'<p class="step">Unpack. You live in</p>':'<p class="step">Visiting<button id="back">All towns</button></p>'}<h1>${esc(t.n)}</h1><p class="where">${esc(t.w)}${t.c==='US'?'':', '+flag[t.c]}</p><p class="lead"><b>${esc(t.line)}</b></p>
+    panel(`${mine?'<p class="step">Unpack. You live in</p>':'<p class="step">Visiting<button id="back">All towns</button></p>'}<h1>${esc(t.n)}</h1><p class="townof">${esc(t.w)}${t.c==='US'?'':', '+flag[t.c]}</p><p class="lead"><b>${esc(t.line)}</b></p>
       <ul class="known"><li>${esc(t.clue)}</li>${t.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
       <dl class="facts">${t.pop?`<div><dt>How many</dt><dd>${esc(t.pop)}</dd></div>`:''}<div><dt>A family house, roughly</dt><dd>${MONEY[t.c][t.p-1]}</dd></div><div><dt>Eruv</dt><dd>${yn(t.e)}</dd></div><div><dt>Mikvah</dt><dd>${yn(t.mk)}</dd></div><div><dt>Lately</dt><dd>${{growing:'Growing',steady:'Holding steady',shrinking:'Getting smaller'}[t.tr]}</dd></div></dl>
       ${mine?`<div class="btns"><button class="btn" id="share">Copy my result</button><button class="btn alt" id="go">Pack again</button></div>`:''}

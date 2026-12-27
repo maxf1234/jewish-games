@@ -152,4 +152,4 @@ function mixRound(name,rnd=Math.random){
   return pick.map((n,i)=>i%2?askWhere(n,rnd):askFact(n,Math.floor(rnd()*2),rnd));
 }
 const quoteRound=(rnd=Math.random)=>shuffle(QUOTES,rnd).slice(0,10).map(x=>askQuote(x,rnd));
-if(typeof module!=='undefined') module.exports={PARSHIYOS,QUOTES,SEFARIM,parshaFor,readings,weekRound,mixRound,quoteRound,pname,heb};
+if(typeof module!=='undefined') module.exports={PARSHIYOS,QUOTES,SEFARIM,parshaFor,readings,weekRound,mixRound,quoteRound,askQuote,pname,heb};

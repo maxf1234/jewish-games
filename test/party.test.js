@@ -1,0 +1,22 @@
+const test=require('node:test'),assert=require('node:assert');
+Object.assign(globalThis,{civil:require('../js/shabbos.js').civil},require('../js/shelf-data.js'),require('../js/parsha-data.js'),require('../js/bracha-data.js'));
+const P=require('../js/party-data.js'),{server}=require('../server.js');
+test('party decks are full, varied and answerable',()=>{const rnd=seeded(5);for(const t of[['life'],['parsha'],['quotes'],['bracha'],['life','parsha','quotes','bracha']])for(const n of[5,10,15])for(let i=0;i<40;i++){const d=P.partyDeck(t,n,rnd);assert.equal(d.length,n,t+n);for(const c of d){assert.equal(new Set(c.options).size,4,c.q);assert.ok(c.right>=0&&c.right<4)}}});
+test('faster is better, votes reward agreeing',()=>{const c={options:[1,2,3,4],right:2};const s=P.scoreCard(c,{a:{i:2,ms:0},b:{i:2,ms:20000},c:{i:1,ms:5}},20000);assert.deepEqual(s.points,{a:1000,b:500,c:0});
+ const v=P.scoreCard({options:[1,2,3,4],vote:true},{a:{i:0,ms:1},b:{i:0,ms:1},c:{i:3,ms:1}},20000);assert.deepEqual(v.points,{a:300,b:300,c:0});assert.deepEqual(P.scoreCard({options:[1,2],vote:true},{},1).right,[])});
+test('server: join, relay, privacy, kick, end',async t=>{
+  await new Promise(r=>server.listen(0,r));t.after(()=>{server.closeAllConnections();server.close()});const U='http://localhost:'+server.address().port;
+  const post=async(p,b)=>{const r=await fetch(U+'/party/'+p,{method:'POST',body:JSON.stringify(b)});return{status:r.status,...await r.json()}};
+  const listen=async q=>{const r=await fetch(U+'/party/listen?'+new URLSearchParams(q)),got=[],wait=[];if(r.status!==200)return r.status;(async()=>{let b='';try{for await(const c of r.body.pipeThrough(new TextDecoderStream())){b+=c;let k;while((k=b.indexOf('\n\n'))>=0){const m=b.slice(0,k).match(/^data: (.*)/);b=b.slice(k+2);if(m){const j=JSON.parse(m[1]);wait.length?wait.shift()(j):got.push(j)}}}}catch{}})();return()=>got.length?Promise.resolve(got.shift()):new Promise(r=>wait.push(r))};
+  const h=await post('create',{}),host=await listen({code:h.code,key:h.key});assert.match(h.code,/^[A-Z]{4}$/);assert.deepEqual((await host()).players,[]);
+  const a=await post('join',{code:h.code.toLowerCase(),name:'  Avi  '});assert.equal(a.name,'Avi');assert.equal((await host()).name,'Avi');
+  assert.equal((await post('join',{code:h.code,name:'avi'})).status,409);assert.equal((await post('join',{code:'AAAA',name:'x'})).status,404);assert.equal((await post('join',{code:h.code,name:' '})).status,400);
+  assert.equal(await listen({code:h.code,id:a.id,key:'0'.repeat(32)}),403);const pa=await listen({code:h.code,id:a.id,key:a.key});assert.equal((await host()).type,'on');
+  const b=await post('join',{code:h.code,name:'Bina'});await host();const pb=await listen({code:h.code,id:b.id,key:b.key});await host();
+  await post('host',{code:h.code,key:h.key,state:{s:1},each:{[a.id]:{pts:5},[b.id]:{pts:9}}});assert.deepEqual(await pa(),{type:'state',state:{s:1},me:{pts:5}});assert.equal((await pb()).me.pts,9);
+  assert.equal((await post('host',{code:h.code,key:a.key,state:{}})).status,403);assert.equal((await post('answer',{code:h.code,id:a.id,key:b.key,i:0})).status,403);
+  await post('answer',{code:h.code,id:a.id,key:a.key,round:1,i:2});assert.deepEqual(await host(),{type:'answer',id:a.id,round:1,i:2});
+  assert.equal((await post('here',{code:h.code,id:a.id,key:a.key})).ok,true);assert.equal((await post('here',{code:h.code,id:a.id,key:b.key})).status,403);
+  await post('host',{code:h.code,key:h.key,kick:b.id});assert.equal((await pb()).type,'gone');await post('host',{code:h.code,key:h.key,end:true});assert.equal((await pa()).type,'gone');assert.equal((await post('join',{code:h.code,name:'C'})).status,404);
+  assert.equal((await fetch(U+'/')).status,200);for(const p of['/server.js','/package.json','/js/..%2fserver.js','/.git/config'])assert.equal((await fetch(U+p)).status,404,p);
+  assert.equal((await fetch(U+'/party/create',{method:'POST',body:'x'.repeat(20000)}).catch(()=>({status:413}))).status,413)});
