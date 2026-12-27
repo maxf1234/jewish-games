@@ -1,0 +1,35 @@
+{
+ "boro-park": {
+  "eruv": "disputed"
+ },
+ "williamsburg": {
+  "eruv": "disputed"
+ },
+ "crown-heights": {
+  "eruv": "disputed"
+ },
+ "lower-east-side": {
+  "eruv": "disputed"
+ },
+ "stamford-hill": {
+  "eruv": "disputed"
+ },
+ "east-brunswick": {
+  "pace": 2
+ },
+ "double-bay-and-woollahra": {
+  "line": "The espresso bar has been here longer than most of the opinions in it."
+ },
+ "postville": {
+  "known": [
+   "Hasidic families arrived after a kosher meat plant opened in 1987",
+   "At its peak about 100 Orthodox families lived in a town of about 2,500"
+  ]
+ },
+ "jackson-nj": {
+  "known": [
+   "About 4,000 local children were bused to Lakewood schools in 2022",
+   "A 2022 planning approval cleared three yeshivas on 13 acres"
+  ]
+ }
+}

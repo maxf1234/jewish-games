@@ -7,6 +7,7 @@ A website of Jewish games, laid out as a street where every shop is a game. "Shp
 - **Bracha Rush**: a timed quiz on brachos before and after eating.
 - **Parsha Express**: a quiz on the weekly parsha, any sefer, or who said what.
 - **Run the Town**: run a frum town for 24 weeks, one decision at a time.
+- **Moving Day**: pack a truck with twelve answers and it drives you to one of 225 real communities in the US, UK and Australia.
 - **Kiddush Quiz**: a personality quiz. Not educational.
 
 No build step and no dependencies. Open `index.html`, or upload the folder to any static host.
@@ -24,10 +25,16 @@ No build step and no dependencies. Open `index.html`, or upload the folder to an
 | Top Shelf questions and rarity | `js/shelf-data.js` |
 | Foods, brachos and explanations | `js/bracha-data.js` |
 | Quiz questions and results | `js/kiddush-data.js` |
+| Moving Day questions and matching | `js/moving-logic.js` |
+| Moving Day towns | `research_notes/Jewish community profiles/`, then run `node tools/build-towns.js` |
 | Colours and layout | `css/site.css` |
 | Buildings and characters | `js/art.js` |
 
 To add a game: write a function like the ones in `js/bracha-rush.js`, add it to `js/router.js` and `index.html`, and add an entry in `js/street.js` with a building in `js/art.js`.
+
+## Moving Day towns
+
+Each town has a researched fact sheet with its sources. To correct a town, add the changed fields to `fixes.json` in that folder, then run `node tools/build-towns.js`, which rewrites `js/moving-data.js`. The tests fail if two towns end up with the same quilt (the same twelve answers), or if a clue gives away its town's name.
 
 ## Shabbos and Yom Tov
 
