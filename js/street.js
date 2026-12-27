@@ -12,6 +12,8 @@ const GAMES=[
   status(){const f=FOODS[store.get('kiddush.food','')];return f?`You are ${f.name.toLowerCase()}`:'Not at all educational'}},
  {id:'run-the-town',art:'town',name:'Run the Town',type:'City',ages:['Teens','Adults'],topics:['Culture'],color:'orange',text:'You are in charge of a growing frum town until Pesach. Parking, simchas, fundraising, and everyone has your number.',cta:'Take the job',
   status(){const b=store.get('town.best',0),g=store.get('town.game',null);return g?.t?.week?`Town in progress, week ${g.t.week}`:b?`Best town: ${b} points`:'About ten minutes'}},
+ {id:'moving-day',art:'moving',name:'Moving Day',type:'Personality',ages:['Teens','Adults'],topics:['Culture'],color:'sky2',text:'Pack a truck, one box at a time, and it drives you to the community you belong in. It may not be the one you live in.',cta:'Pack the truck',
+  status(){const t=TOWNS.find(x=>x.id===store.get('move.town',''));return t?`You live in ${t.n}`:`${TOWNS.length} real towns`}},
  {id:'party-night',art:'party',name:'Party Night',type:'Party',ages:['Kids','Teens','Adults'],topics:['Torah','Culture','Food'],color:'soon',text:'One person hosts and the whole room plays, in teams or on phones. For classrooms, simchas and Shabbatons.',cta:'Host a party',
   status(){return sess.get('party.host')?'You have a party open':'2 to 60 players'}}
 ];

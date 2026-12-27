@@ -1,0 +1,246 @@
+# Community list
+
+## nyc
+- `boro-park`: Boro Park
+- `williamsburg`: Williamsburg
+- `crown-heights`: Crown Heights
+- `flatbush-and-midwood`: Flatbush and Midwood
+- `gravesend-syrian-community`: Gravesend (Syrian community)
+- `marine-park`: Marine Park
+- `kensington-brooklyn`: Kensington Brooklyn
+- `sea-gate`: Sea Gate
+- `brighton-beach-and-manhattan-beach`: Brighton Beach and Manhattan Beach
+- `kew-gardens-hills`: Kew Gardens Hills
+- `kew-gardens`: Kew Gardens
+- `forest-hills`: Forest Hills
+- `rego-park`: Rego Park
+- `jamaica-estates-and-hillcrest`: Jamaica Estates and Hillcrest
+- `far-rockaway-and-bayswater`: Far Rockaway and Bayswater
+- `riverdale`: Riverdale
+- `washington-heights`: Washington Heights
+- `upper-west-side`: Upper West Side
+- `upper-east-side`: Upper East Side
+- `lower-east-side`: Lower East Side
+- `willowbrook-staten-island`: Willowbrook Staten Island
+
+## nystate
+- `lawrence-and-cedarhurst`: Lawrence and Cedarhurst
+- `woodmere`: Woodmere
+- `west-hempstead`: West Hempstead
+- `great-neck`: Great Neck
+- `long-beach-ny`: Long Beach NY
+- `oceanside-ny`: Oceanside NY
+- `plainview-ny`: Plainview NY
+- `merrick`: Merrick
+- `roslyn`: Roslyn
+- `westhampton-beach`: Westhampton Beach
+- `new-rochelle`: New Rochelle
+- `white-plains`: White Plains
+- `scarsdale`: Scarsdale
+- `monsey`: Monsey
+- `new-square`: New Square
+- `wesley-hills`: Wesley Hills
+- `pomona-ny`: Pomona NY
+- `kiryas-joel`: Kiryas Joel
+- `bloomingburg`: Bloomingburg
+- `south-fallsburg`: South Fallsburg
+- `albany`: Albany
+- `rochester-ny`: Rochester NY
+- `buffalo`: Buffalo
+
+## nj
+- `lakewood`: Lakewood
+- `toms-river`: Toms River
+- `jackson-nj`: Jackson NJ
+- `howell`: Howell
+- `teaneck`: Teaneck
+- `bergenfield`: Bergenfield
+- `englewood`: Englewood
+- `fair-lawn`: Fair Lawn
+- `passaic-and-clifton`: Passaic and Clifton
+- `elizabeth-and-hillside`: Elizabeth and Hillside
+- `linden`: Linden
+- `springfield-nj`: Springfield NJ
+- `west-orange`: West Orange
+- `livingston`: Livingston
+- `edison`: Edison
+- `highland-park-nj`: Highland Park NJ
+- `east-brunswick`: East Brunswick
+- `deal`: Deal
+- `cherry-hill`: Cherry Hill
+- `margate-and-ventnor`: Margate and Ventnor
+- `jersey-city`: Jersey City
+- `morristown`: Morristown
+- `vineland`: Vineland
+
+## northeast
+- `brookline`: Brookline
+- `brighton-ma`: Brighton MA
+- `newton`: Newton
+- `sharon-ma`: Sharon MA
+- `malden`: Malden
+- `longmeadow-and-springfield-ma`: Longmeadow and Springfield MA
+- `worcester`: Worcester
+- `providence`: Providence
+- `new-haven`: New Haven
+- `waterbury`: Waterbury
+- `stamford`: Stamford
+- `west-hartford`: West Hartford
+- `portland-maine`: Portland Maine
+- `burlington-vermont`: Burlington Vermont
+- `bala-cynwyd-and-lower-merion`: Bala Cynwyd and Lower Merion
+- `northeast-philadelphia`: Northeast Philadelphia
+- `elkins-park`: Elkins Park
+- `center-city-philadelphia`: Center City Philadelphia
+- `squirrel-hill`: Squirrel Hill
+- `scranton`: Scranton
+- `allentown`: Allentown
+- `harrisburg`: Harrisburg
+
+## south
+- `park-heights-baltimore`: Park Heights Baltimore
+- `pikesville`: Pikesville
+- `kemp-mill`: Kemp Mill
+- `potomac`: Potomac
+- `rockville`: Rockville
+- `georgetown-dc`: Georgetown DC
+- `fairfax`: Fairfax
+- `richmond-va`: Richmond VA
+- `norfolk`: Norfolk
+- `charleston`: Charleston
+- `savannah`: Savannah
+- `charlotte`: Charlotte
+- `raleigh`: Raleigh
+- `toco-hills-atlanta`: Toco Hills Atlanta
+- `dunwoody-and-sandy-springs`: Dunwoody and Sandy Springs
+- `nashville`: Nashville
+- `memphis`: Memphis
+- `birmingham-alabama`: Birmingham Alabama
+- `new-orleans-and-metairie`: New Orleans and Metairie
+- `myrtle-beach`: Myrtle Beach
+- `louisville`: Louisville
+
+## florida-texas
+- `miami-beach`: Miami Beach
+- `surfside-and-bal-harbour`: Surfside and Bal Harbour
+- `north-miami-beach`: North Miami Beach
+- `aventura`: Aventura
+- `sunny-isles`: Sunny Isles
+- `hollywood-fl`: Hollywood FL
+- `hallandale`: Hallandale
+- `plantation-fl`: Plantation FL
+- `coral-springs-and-parkland`: Coral Springs and Parkland
+- `boca-raton`: Boca Raton
+- `delray-beach`: Delray Beach
+- `boynton-beach`: Boynton Beach
+- `west-palm-beach`: West Palm Beach
+- `jacksonville`: Jacksonville
+- `orlando`: Orlando
+- `tampa`: Tampa
+- `meyerland-houston`: Meyerland Houston
+- `far-north-dallas`: Far North Dallas
+- `plano`: Plano
+- `austin`: Austin
+- `san-antonio`: San Antonio
+- `el-paso`: El Paso
+
+## midwest
+- `west-rogers-park`: West Rogers Park
+- `skokie`: Skokie
+- `lincolnwood`: Lincolnwood
+- `buffalo-grove`: Buffalo Grove
+- `lakeview-chicago`: Lakeview Chicago
+- `sherman-park-milwaukee`: Sherman Park Milwaukee
+- `mequon-and-glendale-wi`: Mequon and Glendale WI
+- `st-louis-park`: St. Louis Park
+- `highland-park-st-paul`: Highland Park St. Paul
+- `university-city`: University City
+- `overland-park`: Overland Park
+- `omaha`: Omaha
+- `des-moines`: Des Moines
+- `postville`: Postville
+- `indianapolis`: Indianapolis
+- `south-bend`: South Bend
+- `oak-park-mi`: Oak Park MI
+- `southfield`: Southfield
+- `west-bloomfield`: West Bloomfield
+- `cleveland-heights-and-university-heights`: Cleveland Heights and University Heights
+- `beachwood`: Beachwood
+- `columbus`: Columbus
+- `cincinnati`: Cincinnati
+
+## west
+- `pico-robertson`: Pico-Robertson
+- `hancock-park-and-la-brea`: Hancock Park and La Brea
+- `beverly-hills`: Beverly Hills
+- `valley-village`: Valley Village
+- `encino-and-tarzana`: Encino and Tarzana
+- `venice-beach`: Venice Beach
+- `irvine`: Irvine
+- `la-jolla`: La Jolla
+- `san-diego-college-area`: San Diego College Area
+- `palo-alto`: Palo Alto
+- `berkeley`: Berkeley
+- `san-francisco`: San Francisco
+- `seward-park-seattle`: Seward Park Seattle
+- `mercer-island`: Mercer Island
+- `portland-oregon`: Portland Oregon
+- `las-vegas-summerlin`: Las Vegas Summerlin
+- `phoenix`: Phoenix
+- `scottsdale`: Scottsdale
+- `tucson`: Tucson
+- `denver-west-side`: Denver West Side
+- `denver-east-side`: Denver East Side
+- `salt-lake-city`: Salt Lake City
+- `honolulu`: Honolulu
+- `anchorage`: Anchorage
+
+## uk
+- `golders-green`: Golders Green
+- `hendon`: Hendon
+- `edgware`: Edgware
+- `stanmore`: Stanmore
+- `stamford-hill`: Stamford Hill
+- `borehamwood-and-elstree`: Borehamwood and Elstree
+- `finchley`: Finchley
+- `hampstead-garden-suburb`: Hampstead Garden Suburb
+- `st-johns-wood`: St John's Wood
+- `mill-hill`: Mill Hill
+- `bushey`: Bushey
+- `radlett`: Radlett
+- `ilford-and-gants-hill`: Ilford and Gants Hill
+- `canvey-island`: Canvey Island
+- `westcliff-and-southend`: Westcliff and Southend
+- `broughton-park-salford`: Broughton Park Salford
+- `prestwich`: Prestwich
+- `whitefield`: Whitefield
+- `hale-and-altrincham`: Hale and Altrincham
+- `gateshead`: Gateshead
+- `leeds`: Leeds
+- `liverpool`: Liverpool
+- `birmingham-uk`: Birmingham UK
+- `giffnock-glasgow`: Giffnock Glasgow
+- `edinburgh`: Edinburgh
+- `cardiff`: Cardiff
+- `brighton-and-hove`: Brighton and Hove
+- `bournemouth`: Bournemouth
+
+## australia
+- `caulfield`: Caulfield
+- `st-kilda-east-and-balaclava`: St Kilda East and Balaclava
+- `ripponlea-and-elsternwick`: Ripponlea and Elsternwick
+- `bentleigh`: Bentleigh
+- `doncaster`: Doncaster
+- `bondi`: Bondi
+- `rose-bay-and-dover-heights`: Rose Bay and Dover Heights
+- `double-bay-and-woollahra`: Double Bay and Woollahra
+- `st-ives`: St Ives
+- `maroubra`: Maroubra
+- `menora-and-yokine-perth`: Menora and Yokine Perth
+- `brisbane`: Brisbane
+- `gold-coast`: Gold Coast
+- `adelaide`: Adelaide
+- `canberra`: Canberra
+- `hobart`: Hobart
+- `launceston`: Launceston
+- `byron-bay`: Byron Bay
