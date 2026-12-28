@@ -111,4 +111,4 @@ function findAnswer(p,text){
 /* Same prompts for everyone on a given date */
 function seeded(seed){let s=seed>>>0;return()=>{s=s+0x6D2B79F5>>>0;let t=Math.imul(s^s>>>15,s|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(a,rnd=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-if(typeof module!=='undefined') module.exports={PROMPTS,findAnswer,fold,seeded,shuffle};
+if(typeof module!=='undefined') module.exports={POINTS,SHELVES,PROMPTS,findAnswer,fold,seeded,shuffle};

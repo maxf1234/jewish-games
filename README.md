@@ -52,3 +52,7 @@ The site closes itself. It does not ask for a location: it uses the visitor's ti
 Run the data checks with `npm test`.
 
 `js/qrcode.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), MIT licence.
+
+## Checking the Torah answers
+
+`review/torah-review.pdf` (to print) and `review/torah-review.xlsx` (to type in) list every Torah answer on the site with a number, for a rav or teacher to check. `node tools/build-review.js` rebuilds the list from the game data as a web page and a data file in `review/`. Each parsha clue's pasuk is in `tools/parsha-sources.js`; update it when a clue changes.
