@@ -56,7 +56,7 @@ function scenery(a,label=''){
   s+=near.join('');
   s+='<path d="M0 592h700v22H0z" fill="#d9c6d6"/><path d="M0 592h700M0 614h700" stroke="#2b1230" stroke-width="4"/><path d="M0 616h700v130H0z" fill="#6b5272"/>';
   const n=[0,1,3,6,10,16][a.people??0],C=['#2f5fd0','#e8412f','#17a398','#7a3fa0','#ffd23f','#ff8b2b','#2b1230'];
-  for(let i=0;i<n;i++){const x=n===1?330:70+i*(560/(n-1))-16;s+=person({x:x-14,y:546+(i%3)*4,s:.44,coat:C[i%7],skirt:i%2===1,hat:i%2?'none':i%4?'kippah':'fedora',beard:i%4===0&&i>0,hair:['#6b3b22','#2b1230','#c9662b'][i%3],arm:['wave','down','up'][i%3]})}
+  for(let i=0;i<n;i++){const x=n===1?330:70+i*(560/(n-1))-16;s+=person({x:x-14,y:546+(i%3)*4,s:.44,coat:C[i%7],skirt:i%2===1,hat:i%2?'none':i%4?'kippah':'fedora',beard:i%4===0&&i>0,hair:['#6b3b22','#d9a441','#c9662b','#5a3524'][i%4===3?3:i%3],style:['long','bob','pony'][(i>>1)%3],arm:['wave','down','up'][i%3]})}
   s+='</g>';
   if(snow||rain){let d='';for(let i=0;i<46;i++){const x=(i*97)%700,y=(i*61)%600;d+=snow?`<circle cx="${x}" cy="${y}" r="${4+i%3}" fill="#fff" stroke="#8fb0cc" stroke-width="1.5"/>`:`<path d="M${x} ${y}l-5 18" stroke="#2f5fd0" stroke-width="3.5" stroke-linecap="round"/>`}s+=`<g class="falls">${d}</g>`}
   return`<svg viewBox="0 0 700 700" preserveAspectRatio="xMidYMax slice" class="art" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}>${s}</svg>`;
