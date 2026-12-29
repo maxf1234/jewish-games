@@ -1,18 +1,24 @@
 /* All artwork is hand-written SVG. Outline colour is --ink, set in site.css. */
 const svg=(box,body,cls='',label='')=>`<svg viewBox="${box}" ${/map/.test(cls)?'preserveAspectRatio="xMidYMid slice"':''} class="art ${cls}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${body}</svg>`;
 
-/* A little person. hat: 'fedora' | 'kippah' | 'none' (hair) */
-function person({x=0,y=0,s=1,coat='#2f5fd0',hat='kippah',hair='#6b3b22',beard=false,skirt=false,skin='#f6c59b',arm='down'}={}){
+/* A woman's hair. The back never meets under the chin, so the neck and collar always show and it reads as hair, not a scarf. */
+const HAIR={
+  bob:c=>`<path d="M25 30Q9 44 15 66q-2 6-8 7 12 6 22-1l4-14zM63 30q16 14 10 36 2 6 8 7-12 6-22-1l-4-14z" fill="${c}"/>`,
+  long:c=>`<path d="M25 30Q7 46 13 76q0 10-6 16 14 3 22-8l4-26zM63 30q18 16 12 46 0 10 6 16-14 3-22-8l-4-26z" fill="${c}"/>`,
+  pony:c=>`<path d="M58 22q22-14 28 8 4 20-6 34-2-12-10-16-10-8-12-26z" fill="${c}"/>`
+};
+/* A little person. hat: 'fedora' | 'kippah' | 'none'. style: a woman's hair, 'bob' | 'long' | 'pony' */
+function person({x=0,y=0,s=1,coat='#2f5fd0',hat='kippah',hair='#6b3b22',beard=false,skirt=false,skin='#f6c59b',arm='down',style='bob'}={}){
   const arms={down:'M24 78q-9 14-6 30M64 78q9 14 6 30',up:'M24 80q-14-10-12-34M64 80q14-10 12-34',wave:'M24 78q-9 14-6 30M64 80q16-8 14-34'}[arm];
   return `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round" stroke="#2b1230" stroke-width="4">
   <path d="${arms}" fill="none" stroke-width="17"/><path d="${arms}" fill="none" stroke="${coat}" stroke-width="9"/>
-  ${skirt?`<path d="M34 128v24M54 128v24" stroke-width="7"/><path d="M27 70h34l10 66H17z" fill="${coat}"/>`:`<path d="M34 118v34M54 118v34" stroke-width="13"/><path d="M26 70h36l4 56H22z" fill="${coat}"/><path d="M37 70l7 14 7-14z" fill="#fff"/>`}
+  ${skirt?`<path d="M34 128v24M54 128v24" stroke-width="7"/>${HAIR[style](hair)}<path d="M38 62h12v14H38z" fill="${skin}"/><path d="M29 73h9q6 7 12 0h9l12 63H17z" fill="${coat}"/>`:`<path d="M34 118v34M54 118v34" stroke-width="13"/><path d="M26 70h36l4 56H22z" fill="${coat}"/><path d="M37 70l7 14 7-14z" fill="#fff"/>`}
   <path d="M26 154h12M50 154h12" stroke-width="7"/>
-  ${skirt?`<path d="M20 44q-4 34 6 34h36q10 0 6-34z" fill="${hair}"/>`:''}
   <circle cx="44" cy="46" r="23" fill="${skin}"/>
   ${beard?`<path d="M22 50q1 34 22 34t22-34q-8 9-22 9t-22-9z" fill="${hair}"/>`:`<path d="M37 55q7 7 14 0" fill="none" stroke-width="3"/>`}
   <circle cx="36" cy="45" r="2.5" fill="#2b1230" stroke="none"/><circle cx="52" cy="45" r="2.5" fill="#2b1230" stroke="none"/>
   ${hat==='fedora'?'<path d="M12 31q32 9 64 0l-10-5q0-22-12-20-10 4-20 0-12-2-12 20z" fill="#2b1230"/><path d="M23 25q21 6 42 0" stroke="#8a6f91" fill="none"/>'
+   :skirt?`<path d="M21 43q-4-25 23-25t23 27q-3-12-13-17-12 10-33 15z" fill="${hair}"/>`
    :`<path d="M21 42q-2-22 23-22t23 22q-10-10-23-10t-23 10z" fill="${hair}"/>${hat==='kippah'?'<path d="M29 24q15-13 30 0-15 6-30 0z" fill="#fff"/>':''}`}</g>`;
 }
 const O='stroke="#2b1230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
