@@ -1,6 +1,6 @@
 # Shpiel Street
 
-A website of Jewish games, laid out as a street where every shop is a game. "Shpiel Street" is a working name.
+A website of Jewish games, laid out as a street where every shop is a game.
 
 - **Top Shelf**: a daily rare-answer game. Six questions; the less obvious the answer, the higher the score.
 - **Arba Minim**: a daily word-sorting puzzle. 14 puzzles so far, then they repeat.
