@@ -20,3 +20,15 @@ test('server: join, relay, privacy, kick, end',async t=>{
   await post('host',{code:h.code,key:h.key,kick:b.id});assert.equal((await pb()).type,'gone');await post('host',{code:h.code,key:h.key,end:true});assert.equal((await pa()).type,'gone');assert.equal((await post('join',{code:h.code,name:'C'})).status,404);
   assert.equal((await fetch(U+'/')).status,200);for(const p of['/server.js','/package.json','/js/..%2fserver.js','/.git/config'])assert.equal((await fetch(U+p)).status,404,p);
   assert.equal((await fetch(U+'/party/create',{method:'POST',body:'x'.repeat(20000)}).catch(()=>({status:413}))).status,413)});
+test('server: a dropped host screen still gets every answer',async t=>{
+  await new Promise(r=>server.listen(0,r));t.after(()=>{server.closeAllConnections();server.close()});const U='http://localhost:'+server.address().port;
+  const post=async(p,b)=>(await fetch(U+'/party/'+p,{method:'POST',body:JSON.stringify(b)})).json(),wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const open=async q=>{const stop=new AbortController(),got=[],r=await fetch(U+'/party/listen?'+new URLSearchParams(q),{signal:stop.signal});
+    (async()=>{let b='';try{for await(const c of r.body.pipeThrough(new TextDecoderStream())){b+=c;let k;while((k=b.indexOf('\n\n'))>=0){const m=b.slice(0,k).match(/^data: (.*)/);b=b.slice(k+2);if(m)got.push(JSON.parse(m[1]))}}}catch{}})();return{got,stop:()=>stop.abort()}};
+  const h=await post('create',{}),a=await post('join',{code:h.code,name:'Avi'}),one=await open({code:h.code,key:h.key}),phone=await open({code:h.code,id:a.id,key:a.key});await wait(60);
+  one.stop();phone.stop();await wait(60);await post('answer',{code:h.code,id:a.id,key:a.key,round:0,i:3});
+  const two=await open({code:h.code,key:h.key});await wait(60);
+  assert.equal(two.got[0].type,'players');assert.equal(two.got[0].players[0].on,true,'a phone that just dropped is not counted as gone');
+  assert.deepEqual(two.got.filter(m=>m.type==='answer'),[{type:'answer',id:a.id,round:0,i:3}]);
+  const back=await open({code:h.code,id:a.id,key:a.key});await wait(5300);assert.ok(!two.got.some(m=>m.type==='off'),'came back in time');
+  back.stop();await wait(5300);assert.ok(two.got.some(m=>m.type==='off'),'really left')});
